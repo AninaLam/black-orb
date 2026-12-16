@@ -1,0 +1,5 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');const {TurnLoop}=require('../extension/core.js');
+test('pending transcript retains original failure and distinguishes idle recording from uncertain playback',async()=>{
+ const states=[],calls={preflight:0};const adapter={async preflight(){calls.preflight++;const e=new Error('No complete transcript arrived.');e.code='transcript_timeout';throw e;},async cancel(){return {ok:false,requiresReload:true,nativeUncertain:false,pendingTranscript:true,code:'transcript_unconfirmed',message:'Transcript completion unconfirmed; reload.'};}};
+ const loop=new TurnLoop(adapter,{stop(){}},x=>states.push(x));await loop.start();const error=states.at(-1);assert.match(error.detail,/No complete transcript arrived/);assert.match(error.detail,/Transcript completion unconfirmed/);assert.equal(error.nativeUncertain,false);assert.equal(error.pendingTranscript,true);assert.equal(error.originState,'checking');assert.equal(error.reason,'transcript_timeout');await loop.start();assert.equal(calls.preflight,1);assert.equal(states.at(-1).nativeUncertain,false);assert.equal(states.at(-1).pendingTranscript,true);
+});

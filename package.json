@@ -1,0 +1,10 @@
+{
+  "name": "black-orb",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "preview": "node test/serve.cjs",
+    "check": "node scripts/check.cjs"
+  }
+}

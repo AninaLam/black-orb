@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Black Orb — hands-free chat",
+  "version": "1.0.0",
+  "description": "Speak in a ChatGPT text chat. Set your pause, hear the reply with Read Aloud, and keep talking hands-free.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "media-observer.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "core.js",
+        "diagnostics.js",
+        "adapter.js",
+        "appearance.js",
+        "ui.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
