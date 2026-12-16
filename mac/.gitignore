@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+*.pyc
+pairing.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.wav
+*.safetensors
+*.pth

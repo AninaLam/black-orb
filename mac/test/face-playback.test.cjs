@@ -1,0 +1,14 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const vm=require('node:vm');const fs=require('node:fs');const core=require('../../extension/core.js');
+function fixture(){
+  const events={};const video={hidden:true,paused:true,readyState:4,currentTime:0,addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n],load(){},removeAttribute(){},pause(){this.paused=true;},async play(){this.paused=false;}};
+  let source,revoked=0;const context={state:'running',currentTime:0,createBufferSource(){source={connect(){},disconnect(){},start(){},stop(){this.stopped=true;}};return source;}};
+  const sandbox={BlackOrbCore:core,window:{},location:{origin:'https://chatgpt.com'},URL:{createObjectURL:()=> 'blob:fixture',revokeObjectURL:()=>revoked++},setInterval:()=>1,clearInterval(){},AudioContext:function(){return context;},AbortController,crypto:require('node:crypto').webcrypto};
+  vm.runInNewContext(fs.readFileSync(require.resolve('../extension/face.js'),'utf8'),sandbox);
+  const face=new sandbox.BlackOrbFace({$:()=>video,faceNote(){}});face.context=context;
+  return {face,video,events,context,get source(){return source;},get revoked(){return revoked;}};
+}
+test('Face completes only after both actual audio end and actual video end',async()=>{const f=fixture(),controller=new AbortController();let complete=false,played=0;const task=f.face.play({}, {duration:1}, controller.signal,()=>played++).then(()=>complete=true);await core.delay(0);assert.equal(played,1);f.context.currentTime=1;f.source.onended();await core.delay(60);assert.equal(complete,false);f.events.ended();await task;assert.equal(complete,true);assert.equal(f.video.hidden,true);assert.equal(f.revoked,1);});
+test('Stop during Face playback stops original audio and removes video without completion',async()=>{const f=fixture(),controller=new AbortController();const task=f.face.play({}, {duration:1},controller.signal,()=>{});await core.delay(0);controller.abort();await assert.rejects(task,{name:'AbortError'});assert.equal(f.source.stopped,true);assert.equal(f.video.paused,true);assert.equal(f.video.hidden,true);assert.equal(f.revoked,1);});
+test('Face preflight rejects busy or unregistered renderers before capture',async()=>{const f=fixture();for(const status of [{load:{busy:true}}, {load:{busy:false},occupied:true}, {load:{busy:false},occupied:false,portraitRegistered:false}]){f.face.request=async()=>status;await assert.rejects(f.face.ready(new AbortController().signal));}});
+
+test('uncertain capture cleanup refuses rendering before it can return to the microphone',async()=>{const f=fixture();let requests=0;f.face.connect=async()=>{};f.face.capture=async()=>{f.face.captureUncertain=true;return {};};f.face.request=async()=>{requests++;};await assert.rejects(f.face.runSpeak(()=>{}, {},new AbortController().signal,()=>{}),/cleanup could not be confirmed/);assert.equal(requests,0);});

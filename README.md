@@ -2,7 +2,9 @@
 
 **Talk through a regular ChatGPT text conversation, hands-free.** Speak for as long as you need, pause, then listen to the written reply. When Read Aloud finishes, the microphone opens for your next turn.
 
-[Download Black Orb for Chrome](https://github.com/AninaLam/black-orb/releases/latest/download/black-orb-chrome.zip) · [Install](#install-in-chrome) · [Customize](#make-it-yours) · [Privacy](#what-stays-local) · [Try a silent demo](#try-a-silent-demo)
+**Which voice will I hear?** Press **Read Aloud** on a written reply in ChatGPT. That’s the voice Black Orb uses. It can’t pick or clone a voice, bring back a retired one or speak when Read Aloud is unavailable. Your conversation stays in the regular text chat.
+
+[Download Black Orb for Chrome](https://github.com/AninaLam/black-orb/releases/latest/download/black-orb-chrome.zip) · [Install](#install-in-chrome) · [Customize](#make-it-yours) · [Privacy](#what-stays-local) · [Animated Face for Mac](mac/) · [Try a silent demo](#try-a-silent-demo)
 
 <p align="center"><img src="docs/ready.png" width="760" alt="Black Orb on a warm light background with Start talking, microphone-free replay and a five-second pause slider"></p>
 
@@ -10,7 +12,7 @@
 
 Sometimes you stop talking because you’re looking for a word. Sometimes you’ve finished. The difference is personal. Black Orb gives you **1 to 15 seconds** of quiet, in half-second steps. The default is five seconds. Start speaking again before the ring fills and the countdown resets.
 
-The extension uses the Dictate and Read Aloud controls in the chat you already have open. Your messages and the written replies stay in that thread. No API key, separate voice subscription, local model or server setup is required.
+The extension uses the Dictate and Read Aloud controls in the chat you already have open. Your messages and the written replies stay in that thread. The standard Chrome download needs no API key, separate voice subscription, local model or server setup.
 
 ## Install in Chrome
 
@@ -45,7 +47,13 @@ Choose **Save changes** to keep the look, or **Reset** and **Save changes** to r
 
 *All screenshots show the actual extension interface in the local demo with simulated input.*
 
+## Animated Face on Mac
+
+The [experimental Face edition](mac/) adds an **Orb / Face** switch. Bring your own portrait. An Apple Silicon Mac generates listening motion and animates the mouth to the same ChatGPT Read Aloud audio. Generation takes time, particularly on long replies. The model is a separate noncommercial download. The regular Chrome ZIP contains only the standard edition.
+
 ## What stays local
+
+The following describes the standard Chrome ZIP. Face also sends reply audio to a helper on your own Mac. See [Face data and permissions](mac/#data-and-permissions).
 
 - The extension runs on `https://chatgpt.com/*`. It reads the composer, reply text and page controls to recognize completed turns, then clicks Dictate, Send and Read Aloud. A small page script watches audio playback events to detect when a reply ends.
 - ChatGPT handles dictation, the sent message and Read Aloud. Those interactions use your existing account and its data settings. Black Orb measures microphone level locally to detect pauses. It has no analytics, external server or separate audio upload.
