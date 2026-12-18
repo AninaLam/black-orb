@@ -4,7 +4,7 @@
 
 **Which voice will I hear?** Press **Read Aloud** on a written reply in ChatGPT. That’s the voice Black Orb uses. It can’t pick or clone a voice, bring back a retired one or speak when Read Aloud is unavailable. Your conversation stays in the regular text chat.
 
-[Download Black Orb for Chrome](https://github.com/AninaLam/black-orb/releases/latest/download/black-orb-chrome.zip) · [Install](#install-in-chrome) · [Customize](#make-it-yours) · [Privacy](#what-stays-local) · [Animated Face for Mac](mac/) · [Try a silent demo](#try-a-silent-demo)
+[Download Black Orb for Chrome](https://github.com/AninaLam/black-orb/releases/latest/download/black-orb-chrome.zip) · [Install](#install-in-chrome) · [Customize](#make-it-yours) · [Privacy](#what-stays-local) · [Animated Face for Mac](mac/) · [Try a silent demo](#try-a-silent-demo) · [☕ Buy me a coffee](#support-black-orb)
 
 <p align="center"><img src="docs/ready.png" width="760" alt="Black Orb on a warm light background with Start talking, microphone-free replay and a five-second pause slider"></p>
 
@@ -86,5 +86,11 @@ npm run preview
 Open the local URL printed by the last command. **Show the orb** opens the interface. **Run five scripted turns** exercises the pause detector, simulated page controls, silent audio playback and return to listening. Close the panel when the run ends to see its result. The demo never uses a microphone or connects to ChatGPT. Press Ctrl+C in the terminal to stop the preview.
 
 The tests cover silence timing, playback ending, cancellation, microphone changes, tab ownership, reply detection and appearance settings. Live behavior depends on the controls available to your account.
+
+## Support Black Orb
+
+I built Black Orb because I wanted time to find my words without losing my turn. If it’s given you that space too, hearing about it makes my day. 🖤
+
+[☕ Buy me a coffee](https://buy.stripe.com/3cIaEQ5wQ9seeF31QSbfO00) if you’d like to leave a one-time tip for the Chrome extension. £5 is just a suggestion. You choose the amount, and Black Orb is free either way. Stripe shows Relational AI Lab LTD at checkout.
 
 Black Orb is an independent project and is not affiliated with OpenAI.
