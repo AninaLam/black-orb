@@ -8,7 +8,19 @@ assert.equal(manifest.manifest_version,3);
 assert.deepEqual(manifest.permissions,['storage']);
 assert.ok(!manifest.background && !manifest.host_permissions && !manifest.web_accessible_resources);
 assert.equal(manifest.version,require('../package.json').version);
-const expected = ['manifest.json'];
+const expected = ['manifest.json','icons'];
+const icons = manifest.icons;
+assert.deepEqual(Object.keys(icons), ['16','20','24','32','40','48','64','128']);
+assert.deepEqual(fs.readdirSync(path.join(folder,'icons')).sort(),Object.values(icons).map(file=>path.basename(file)).sort());
+for (const [size, file] of Object.entries(icons)) {
+  assert.equal(file, 'icons/orb-' + size + '.png');
+  if (+size <= 48) assert.equal(manifest.action.default_icon[size], file);
+  const png = fs.readFileSync(path.join(folder,file));
+  assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(png.readUInt32BE(16), +size);
+  assert.equal(png.readUInt32BE(20), +size);
+  assert.equal(png[25], 6, 'Expected a transparent RGBA icon');
+}
 for (const entry of manifest.content_scripts) {
   assert.deepEqual(entry.matches,['https://chatgpt.com/*']);
   for (const file of entry.js) {

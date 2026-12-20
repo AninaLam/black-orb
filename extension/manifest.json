@@ -1,7 +1,27 @@
 {
   "manifest_version": 3,
   "name": "Black Orb — hands-free chat",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "icons": {
+    "16": "icons/orb-16.png",
+    "20": "icons/orb-20.png",
+    "24": "icons/orb-24.png",
+    "32": "icons/orb-32.png",
+    "40": "icons/orb-40.png",
+    "48": "icons/orb-48.png",
+    "64": "icons/orb-64.png",
+    "128": "icons/orb-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/orb-16.png",
+      "20": "icons/orb-20.png",
+      "24": "icons/orb-24.png",
+      "32": "icons/orb-32.png",
+      "40": "icons/orb-40.png",
+      "48": "icons/orb-48.png"
+    }
+  },
   "description": "Speak in a ChatGPT text chat. Set your pause, hear the reply with Read Aloud, and keep talking hands-free.",
   "permissions": [
     "storage"

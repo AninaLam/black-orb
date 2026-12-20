@@ -24,7 +24,12 @@ test('setup creates a private, stable pairing per install and a self-contained u
     assert.deepEqual(manifest.web_accessible_resources.flatMap(entry => entry.resources),['face-capture.js']);
     const scripts = manifest.content_scripts.flatMap(entry=>entry.js);
     const files = [...scripts,manifest.background.service_worker,'manifest.json','private-config.js'];
-    assert.deepEqual(fs.readdirSync(extension).sort(),files.sort());
+    assert.deepEqual(fs.readdirSync(extension).sort(),[...files,'icons'].sort());
+    const icons = Object.values(manifest.icons);
+    assert.deepEqual(fs.readdirSync(path.join(extension,'icons')).sort(),icons.map(file=>path.basename(file)).sort());
+    for (const file of icons) {
+      assert.deepEqual(fs.readFileSync(path.join(extension,file)),fs.readFileSync(path.resolve(__dirname,'../../extension',file)));
+    }
     for (const name of files) {
       assert.equal(read(name).includes(token),name === 'private-config.js');
       if (name.endsWith('.js')) new (require('node:vm').Script)(read(name));

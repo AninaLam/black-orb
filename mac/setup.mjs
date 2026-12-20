@@ -22,6 +22,11 @@ Object.assign(manifest, {
   host_permissions:['http://127.0.0.1:17634/*'],
   web_accessible_resources:[{resources:['face-capture.js'],matches:['https://chatgpt.com/*']}]
 });
+mkdirSync(join(output,'icons'), {recursive:true, mode:0o700});
+for (const file of Object.values(manifest.icons)) {
+  if (!/^icons\/orb-[0-9]+\.png$/.test(file)) throw Error('Invalid icon path');
+  writeFileSync(join(output,file), readFileSync(new URL(file,base)));
+}
 manifest.content_scripts[0].js = ['face-capture.js','media-observer.js'];
 manifest.content_scripts[1].js = ['core.js','diagnostics.js','adapter.js','appearance.js','ui.js',
   'face-ui.js','face-timeline.js','face-data.js','face.js','content.js'];
